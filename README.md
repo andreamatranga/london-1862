@@ -53,7 +53,7 @@ so the same spot in the building can be compared across versions.
 | Look | Click a view to capture the mouse (or drag if capture is unavailable) |
 | Move along line of sight | W / S |
 | Strafe | A / D |
-| Rise / descend | Space or E / Ctrl or Q |
+| Rise / descend | Space or E / Q |
 | 4× speed | Hold Shift |
 | Change speed | Mouse wheel, or the FPV speed slider |
 | Release the mouse | Esc |

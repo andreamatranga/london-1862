@@ -16,11 +16,11 @@ section{padding:5px 12px;gap:7px}section+section{background:#f1e7d6;border-color
 <main><section><select id="a" aria-label="Left reconstruction"></select><small id="ca"></small><i></i><button id="ea">Explore</button></section>
 <section><select id="b" aria-label="Right reconstruction"></select><small id="cb"></small><i></i><button id="eb">Explore</button></section>
 <div id="viewport"><div class="touch" id="ta"></div><div class="touch" id="tb"></div></div></main>
-<footer><span>Click to look · WASD move · Space / Ctrl rise and descend · Shift boost · Esc release</span><i></i><div id="message"></div></footer>
+<footer><span>Click to look · WASD move · Space / Q rise and descend · Shift boost · Esc release</span><i></i><div id="message"></div></footer>
 <dialog id="info"><strong>Four reconstructions</strong>
 <p>Choose two versions above the views. Selecting the opposite version swaps sides. Record counts use different catalogues and counting methods.</p>
 <p><b>Match landmarks</b> adjusts camera positions near the domes and the south gallery. The dome centres are 935 ft apart in GPT-6.3 Astra and Claude 5.2 Fable on Max, 1,000 ft in Sol and 914 ft in Claude 5.2 Medium. <b>Same coordinates</b> uses the same offsets from the nave centre, preserving these differences.</p>
-<p>Click a scene to capture the mouse. Look around and press W or S to travel along your line of sight. A and D strafe. Space or E rises, Ctrl or Q descends. Hold Shift for 4× speed. The wheel changes speed. Esc releases the pointer. If mouse capture is unavailable, drag to look.</p><p>Movement passes through every surface. Use Reset view to return to the selected starting point. In Independent mode click the pane you want to move. Right-click a visible exhibit there to inspect it.</p>
+<p>Click a scene to capture the mouse. Look around and press W or S to travel along your line of sight. A and D strafe. Space or E rises, Q descends. Hold Shift for 4× speed. The wheel changes speed. Esc releases the pointer. If mouse capture is unavailable, drag to look.</p><p>Movement passes through every surface. Use Reset view to return to the selected starting point. In Independent mode click the pane you want to move. Right-click a visible exhibit there to inspect it.</p>
 <p><b>Explore</b> opens independent controls and catalogues. Use the link menu to resume from the left camera. Choosing a preset also resumes linked navigation.</p>
 <p><b>Print</b> renders the two visible views first, followed by the other two versions. In independent mode all four use the left camera and the last alignment setting. Save a JPEG or copy the picture. Browsers that require PNG for pasting receive the same image in PNG format.</p>
 <button onclick="by('info').close()">Close</button></dialog>
@@ -89,7 +89,7 @@ for(let i=0;i<2;i++){
  by('e'+s).onclick=()=>{if(linked()){sync.value='free';arrange()}let k=pair[i];if(k)wins[k].peer.panel();else L.act('panel');wins[k].focus()}
 }
 let target=0,heldKeys=new Set(),motionX=0,motionY=0,lastTick=0,dragging=null,grab=null,skip=false
-const speeds=by('speed'),moveKeys=['KeyW','KeyS','KeyA','KeyD','KeyE','KeyQ','Space','ControlLeft','ControlRight','ShiftLeft','ShiftRight']
+const speeds=by('speed'),moveKeys=['KeyW','KeyS','KeyA','KeyD','KeyE','KeyQ','Space','ShiftLeft','ShiftRight']
 function clearInput(){heldKeys.clear();motionX=motionY=0;dragging=null}
 function choose(k){k=linked()?0:k;if(target!==k){clearInput();target=k}}
 function keyHandler(e,k){
@@ -152,7 +152,7 @@ function fpTick(t){
  const pitch=Math.max(-1.5699,Math.min(1.5699,Math.asin(Math.max(-1,Math.min(1,v.y)))-motionY*.00235))
  motionX=motionY=0
  const key=(...codes)=>Number(codes.some(code=>heldKeys.has(code)))
- const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),rise=key('Space','KeyE')-key('ControlLeft','ControlRight','KeyQ')
+ const forward=key('KeyW')-key('KeyS'),side=key('KeyD')-key('KeyA'),rise=key('Space','KeyE')-key('KeyQ')
  const speed=speedList[+speeds.value]*dt*(key('ShiftLeft','ShiftRight')?4:1)
  const q=new T.Quaternion().setFromEuler(new T.Euler(pitch,yaw,0,'YXZ'))
  const delta=new T.Vector3(0,0,-forward).applyQuaternion(q).add(new T.Vector3(side*Math.cos(yaw),rise,-side*Math.sin(yaw)))
